@@ -2,7 +2,7 @@
 
 **Qin Fang, Kuan Wang, Yanjun Qin, Mengjie Li, Zihao Zhu, Liejun Wang, and Xiaoming Tao**
 
-![EviMask overview](assets/fig2-overview.png)
+![EviMask overview](fig2-overview.png)
 
 ## Installation
 
