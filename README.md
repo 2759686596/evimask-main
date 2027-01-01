@@ -2,7 +2,7 @@
 
 **Qin Fang, Kuan Wang, Yanjun Qin, Mengjie Li, Zihao Zhu, Liejun Wang, and Xiaoming Tao**
 
-![EviMask overview](fig2-overview.pdf)
+![EviMask overview](assets/fig2-overview.png)
 
 ## Installation
 
@@ -27,7 +27,7 @@ python -m pip check
 | [TestDataset.zip](https://drive.google.com/file/d/1C9bT5yky5Kev2ppjEk4uqAgvYXP-t5jL/view?usp=drive_web) | `TestDataset/<dataset>/Imgs/` and `TestDataset/<dataset>/GT/` |
 | Environmental memory · [Reference images](https://github.com/xiaohainku/EASE#prepare-datasets) · [Extraction script](https://github.com/xiaohainku/EASE/blob/main/gen-envir-proto.py) | `resources/prototype/global/` and `resources/prototype/local/` |
 
-Table I requires the 4,000-reference memory matching [memory.json](memory.json) and [prototype.sha256](prototype.sha256).
+The checkpoints, test sets and environmental memory are stored separately. To reproduce Table I, use the same 4,000 references in the same order. The EASE extraction script may produce a different order. Check the index and feature arrays against [memory.json](memory.json) and [prototype.sha256](prototype.sha256). No public download of the exact memory has been verified.
 
 ## Inference and evaluation
 
@@ -55,7 +55,23 @@ Table I requires the 4,000-reference memory matching [memory.json](memory.json) 
 | COD10K | 2,026 | 0.878 | 0.930 | 0.828 | 0.020 |
 | NC4K | 4,121 | 0.881 | 0.929 | 0.853 | 0.033 |
 
-[Validation](VALIDATION.md) · [Qualitative results](assets/fig3-comparison.png) · [Intermediate results](assets/fig6-intermediate-results.png)
+<details>
+<summary>Reference scores and evaluation conditions</summary>
+
+The reference run used an NVIDIA TITAN RTX, Python 3.12.16, PyTorch 2.9.1+cu128 and GPU FAISS 1.10.0. It predates the current dependency list.
+
+| Test set | Images | S | E | Fw | MAE |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| CHAMELEON | 76 | 0.896902 | 0.943273 | 0.865729 | 0.021381 |
+| CAMO | 250 | 0.843980 | 0.895866 | 0.815389 | 0.059812 |
+| COD10K | 2,026 | 0.877525 | 0.930174 | 0.828071 | 0.020044 |
+| NC4K | 4,121 | 0.881360 | 0.928560 | 0.853055 | 0.033059 |
+
+Of 6,473 masks, 6,471 matched the archived predictions pixel for pixel. One CAMO mask and one COD10K mask differed from the originals. Both were identical across two runs.
+
+</details>
+
+[Qualitative results](assets/fig3-comparison.png) · [Intermediate results](assets/fig6-intermediate-results.png)
 
 ## Citation
 

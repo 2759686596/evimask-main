@@ -1,0 +1,29 @@
+{
+  "total_bytes_observed": 18957020970,
+  "shared_across_datasets": true,
+  "updated_during_inference": false,
+  "encoder": "DINOv2 ViT-L/14",
+  "global": {
+    "file": "global/global_prototype.npy",
+    "shape": [4000, 1024],
+    "dtype": "float32",
+    "bytes": 16384128,
+    "sha256": "18ff9cdf2552100fafd20926381a03f72175564f4f291865af4b272a6b414ad8"
+  },
+  "reference_index": {
+    "file": "global/global_prototype.txt",
+    "entries": 4000,
+    "bytes": 61098,
+    "sha256": "45a014cdfbf80025110d34052ee33f5e8536cf12f9a044299d429c56adbc7b93"
+  },
+  "local": {
+    "files": 4000,
+    "shape_per_file": [1156, 1024],
+    "dtype": "float32"
+  },
+  "retrieval": {
+    "image_conditioned": true,
+    "references_per_image": 64,
+    "nearest_descriptors": 1024
+  }
+}
